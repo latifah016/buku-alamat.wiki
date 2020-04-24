@@ -244,4 +244,67 @@ buka file app.component.html dan kitikan seperti di bawah
 >   <button mat-button (click)="buatAlamat()">Tambah Alamat</button>
 > </mat-toolbar>
 
-* 
+* Buatlah komponen baru dengan menuliskan perintah berikut ini pada terminal.
+>  ng generate component detail-alamat
+
+*Tambahkan kode HTML berikut ini pada detail-alamat.component.html:
+
+>  <h3 mat-dialog-title>Haryanto Effendi</h3>
+> <div mat-dialog-content>
+> <mat-list>
+>     <h3 matSubheader>Detail Alamat</h3>
+>     <mat-list-item>
+>         <mat-icon matListIcon>call</mat-icon>
+>         <h3 mat-line>087730300127</h3>
+>         <mat-divider></mat-divider>
+>     </mat-list-item>
+>     <mat-list-item>
+>         <mat-icon matListIcon>email</mat-icon>
+>         <h3 mat-line>email@domain.com</h3>
+>         <mat-divider></mat-divider>
+>     </mat-list-item>
+>     <mat-list-item>
+>         <mat-icon matListIcon>place</mat-icon>
+>         <h3 mat-line>Jl. Gaza no 34</h3>
+>         <p mat-line>Kota Yogyakarta</p>
+>         <p mat-line>Daerah Istimewa Yogyakarta</p>
+>         <mat-divider></mat-divider>
+>     </mat-list-item>
+> </mat-list>
+> </div>
+> <mat-dialog-actions>
+>     <span class="spacer"></span>
+>     <button mat-button mat-dialog-close>Tutup</button>
+>   </mat-dialog-actions>
+
+* Tambahkan komponen DetailAlamatComponent pada EntryComponents dalam file app.module.ts. (Lihat langkah serupa pada bagian sebelum ini). Tambahkan juga komponen DetailAlamatComponent pada app.component.ts dan buat juga fungsi untuk membuka dialog.
+
+> ...
+> import {DetailAlamatComponent} from './detail-alamat/detail-alamat.component';
+> ...
+> export class AppComponent {
+>   constructor(public dialog:MatDialog){}
+>   ...
+>   //membuka dialog detail alamat
+> 	  detailAlamat()
+> 	  {
+> 	    const dialogRef = this.dialog.open(DetailAlamatComponent, {
+> 	      width: '450px',      
+> 	    });	
+> 	    dialogRef.afterClosed().subscribe(result => {
+> 	      console.log('The dialog was closed');     
+> 	    });
+> 	  }
+> }
+
+* memanggil detailAlamat() melalui tombol DETAIL pada list menu.
+
+>  ...
+>   <mat-menu #menu="matMenu">
+>             <button mat-menu-item (click)="detailAlamat()">Detail</button>
+>             <button mat-menu-item>Edit</button>
+>             <button mat-menu-item>Delete</button>
+>  </mat-menu>
+>  ...
+
+9. Membuat dialog konfirmasi hapus data
